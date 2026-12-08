@@ -2,6 +2,11 @@ export const config = { matcher: '/' };
 
 const SITE_FILENAME = 'Rewelyn Arellano — Growth Portfolio - Main.html';
 
+const VIDEO_FIXES = [
+  ['/_blob/316a40c66348337a8610e3e63ea4e117', '/Portfolio/LYB%20Video%20vertical.mp4'],
+  ['/_blob/953ae1bc04e7185a7e936524d824723f', '/Portfolio/ai-marketing-flow-ad.mp4'],
+];
+
 const FIX_SCRIPT = `
 <script>
 (function () {
@@ -30,6 +35,9 @@ export default async function middleware(request) {
   const res = await fetch(assetUrl);
   if (!res.ok) return res;
   let html = await res.text();
+  for (const [from, to] of VIDEO_FIXES) {
+    html = html.split(from).join(to);
+  }
   if (html.includes('</body>')) {
     html = html.replace('</body>', FIX_SCRIPT + '</body>');
   } else {
